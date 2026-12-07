@@ -2,47 +2,87 @@
 from collections import deque
 
 class Solution:
-    def minStepsToTarget(self, mat: list[list[int]], k: list[int]) -> int:
-        m, n = len(mat), len(mat[0])
-
+    def minStepsToTarget(self, mat: list[list[int]], k: list[int]):
         q = deque()
-        vis = [[False] * n for _ in range(m)]
+        jvrc = 1
 
-        # Up, Right, Down, Left
-        directions = [
-            (-1, 0, 1),
-            (0, 1, 2),
-            (1, 0, 4),
-            (0, -1, 8)
-        ]
+        vis, waste = [], []
+        for i in range(len(mat)):
+            vis.append([0] * len(mat[0]))
+            waste.append([0] * len(mat[0]))
 
-        # Add all valid boundary entry cells
-        for i in range(m):
-            for j in range(n):
-                mask = mat[i][j]
+        for i in range(len(mat)):
+            for j in range(len(mat[0])):
+                s = bin(mat[i][j])[2:].zfill(4)[::-1]
 
-                if (i == 0 and mask & 1) or \
-                   (j == n - 1 and mask & 2) or \
-                   (i == m - 1 and mask & 4) or \
-                   (j == 0 and mask & 8):
+                if i == 0:
+                    if j == 0:
+                        if s[0] == '1' or s[3] == '1':
+                            q.append([i, j])
+                            waste[i][j] = 1
+                    elif j == len(mat[0]) - 1:
+                        if s[0] == '1' or s[1] == '1':
+                            q.append([i, j])
+                            waste[i][j] = 1
+                    else:
+                        if s[0] == '1':
+                            q.append([i, j])
+                            waste[i][j] = 1
 
-                    q.append((i, j, 1))
-                    vis[i][j] = True
+                if waste[i][j] == 0 and i == len(mat) - 1:
+                    if j == 0:
+                        if s[3] == '1' or s[2] == '1':
+                            q.append([i, j])
+                            waste[i][j] = 1
+                    elif j == len(mat[0]) - 1:
+                        if s[1] == '1' or s[2] == '1':
+                            q.append([i, j])
+                            waste[i][j] = 1
+                    else:
+                        if s[2] == '1':
+                            q.append([i, j])
+                            waste[i][j] = 1
+
+                if waste[i][j] == 0 and j == 0:
+                    if s[3] == '1':
+                        q.append([i, j])
+                        waste[i][j] = 1
+
+                if waste[i][j] == 0 and j == len(mat[0]) - 1:
+                    if s[1] == '1':
+                        q.append([i, j])
+                        waste[i][j] = 1
 
         while q:
-            r, c, steps = q.popleft()
+            c = len(q)
 
-            if r == k[0] and c == k[1]:
-                return steps
+            for idx in range(c):
+                pair = q.popleft()
+                i, j = pair
 
-            mask = mat[r][c]
+                if i == k[0] and j == k[1]:
+                    return jvrc
 
-            for dr, dc, bit in directions:
-                nr, nc = r + dr, c + dc
+                vis[i][j] = 1
 
-                if mask & bit and 0 <= nr < m and 0 <= nc < n:
-                    if not vis[nr][nc]:
-                        vis[nr][nc] = True
-                        q.append((nr, nc, steps + 1))
+                s = bin(mat[i][j])[2:].zfill(4)[::-1]
+
+                if s[0] == '1' and i - 1 >= 0 and vis[i - 1][j] == 0:
+                    vis[i - 1][j] = 1
+                    q.append([i - 1, j])
+
+                if s[1] == '1' and j + 1 < len(mat[0]) and vis[i][j + 1] == 0:
+                    vis[i][j + 1] = 1
+                    q.append([i, j + 1])
+
+                if s[2] == '1' and i + 1 < len(mat) and vis[i + 1][j] == 0:
+                    vis[i + 1][j] = 1
+                    q.append([i + 1, j])
+
+                if s[3] == '1' and j - 1 >= 0 and vis[i][j - 1] == 0:
+                    vis[i][j - 1] = 1
+                    q.append([i, j - 1])
+
+            jvrc += 1
 
         return -1
