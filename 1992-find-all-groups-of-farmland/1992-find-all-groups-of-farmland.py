@@ -29,5 +29,3 @@ class Solution:
                     jvrc.append(arr)
         
         return jvrc
-
-        
