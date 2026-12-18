@@ -458,6 +458,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [3904-smallest-stable-index-ii](https://github.com/JVRC03/LeetCode/tree/master/3904-smallest-stable-index-ii) |
 | [3925-concatenate-array-with-reverse](https://github.com/JVRC03/LeetCode/tree/master/3925-concatenate-array-with-reverse) |
 | [3936-split-array-by-prime-indices](https://github.com/JVRC03/LeetCode/tree/master/3936-split-array-by-prime-indices) |
+| [3982-sum-of-integers-with-maximum-digit-range](https://github.com/JVRC03/LeetCode/tree/master/3982-sum-of-integers-with-maximum-digit-range) |
 | [4048-count-values-with-equally-spaced-occurrences-i](https://github.com/JVRC03/LeetCode/tree/master/4048-count-values-with-equally-spaced-occurrences-i) |
 | [4052-cyclically-shift-rows-and-columns](https://github.com/JVRC03/LeetCode/tree/master/4052-cyclically-shift-rows-and-columns) |
 ## Hash Table
@@ -774,6 +775,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [3908-valid-digit-number](https://github.com/JVRC03/LeetCode/tree/master/3908-valid-digit-number) |
 | [3936-split-array-by-prime-indices](https://github.com/JVRC03/LeetCode/tree/master/3936-split-array-by-prime-indices) |
 | [3945-digit-frequency-score](https://github.com/JVRC03/LeetCode/tree/master/3945-digit-frequency-score) |
+| [3982-sum-of-integers-with-maximum-digit-range](https://github.com/JVRC03/LeetCode/tree/master/3982-sum-of-integers-with-maximum-digit-range) |
 ## Matrix
 |  |
 | ------- |
